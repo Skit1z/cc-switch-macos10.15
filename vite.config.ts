@@ -2,6 +2,7 @@ import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { codeInspectorPlugin } from "code-inspector-plugin";
+import legacy from "@vitejs/plugin-legacy";
 
 export default defineConfig(({ command }) => ({
   root: "src",
@@ -11,11 +12,16 @@ export default defineConfig(({ command }) => ({
         bundler: "vite",
       }),
     react(),
+    legacy({
+      targets: ["safari >= 13", "chrome >= 87", "firefox >= 78", "edge >= 88"],
+      modernPolyfills: true,
+    }),
   ].filter(Boolean),
   base: "./",
   build: {
     outDir: "../dist",
     emptyOutDir: true,
+    target: ["es2019", "edge88", "firefox78", "chrome87", "safari13"],
   },
   server: {
     port: 3000,

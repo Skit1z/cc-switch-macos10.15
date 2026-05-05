@@ -102,6 +102,12 @@ opt-level = "s"
 panic = "unwind"
 strip = "symbols"
 
+[profile.dev.package.objc2]
+debug-assertions = false
+
+[profile.release.package.objc2]
+debug-assertions = false
+
 [dev-dependencies]
 serial_test = "3"
 tempfile = "3"

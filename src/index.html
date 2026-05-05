@@ -1,12 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
+    <script>
+      window.onerror = function(msg, url, line, col, error) {
+        var errDiv = document.createElement('div');
+        errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:9999;padding:20px;font-family:monospace;white-space:pre-wrap;';
+        errDiv.innerText = 'Error: ' + msg + '\nURL: ' + url + '\nLine: ' + line + '\nCol: ' + col + '\nStack:\n' + (error ? error.stack : '');
+        if (document.body) { document.body.appendChild(errDiv); } else { document.addEventListener('DOMContentLoaded', function() { document.body.appendChild(errDiv); }); }
+      };
+      window.onunhandledrejection = function(event) {
+        var errDiv = document.createElement('div');
+        errDiv.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:orange;color:white;z-index:9999;padding:20px;font-family:monospace;white-space:pre-wrap;';
+        errDiv.innerText = 'Unhandled Rejection: ' + (event.reason && event.reason.stack ? event.reason.stack : event.reason);
+        if (document.body) { document.body.appendChild(errDiv); } else { document.addEventListener('DOMContentLoaded', function() { document.body.appendChild(errDiv); }); }
+      };
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Claude Code 供应商切换器</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./main.tsx"></script>
+    <script type="module" src="/polyfills.ts"></script>
+    <script type="module" src="/main.tsx"></script>
   </body>
 </html>
