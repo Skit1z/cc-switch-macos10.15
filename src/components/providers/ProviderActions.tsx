@@ -262,7 +262,10 @@ export function ProviderActions({
         <Button
           size="icon"
           variant="ghost"
-          onClick={isReadOnly ? undefined : onEdit}
+          onClick={(e) => {
+            console.error('[DEBUG] Edit button clicked');
+            if (!isReadOnly) onEdit();
+          }}
           disabled={isReadOnly}
           title={isReadOnly ? readOnlyHint : t("common.edit")}
           className={cn(

@@ -104,16 +104,16 @@ const JsonEditor: React.FC<JsonEditorProps> = ({
         color: "hsl(var(--muted-foreground))",
       },
       ".cm-selectionBackground, .cm-content ::selection": {
-        background: "hsl(var(--primary) / 0.18)",
+        background: "hsla(var(--primary), 0.18)",
       },
       ".cm-selectionMatch": {
-        background: "hsl(var(--primary) / 0.12)",
+        background: "hsla(var(--primary), 0.12)",
       },
       ".cm-activeLine": {
-        background: "hsl(var(--primary) / 0.08)",
+        background: "hsla(var(--primary), 0.08)",
       },
       ".cm-activeLineGutter": {
-        background: "hsl(var(--primary) / 0.08)",
+        background: "hsla(var(--primary), 0.08)",
       },
     });
 
@@ -174,16 +174,16 @@ const JsonEditor: React.FC<JsonEditorProps> = ({
             color: "hsl(var(--muted-foreground))",
           },
           ".cm-selectionBackground, .cm-content ::selection": {
-            background: "hsl(var(--primary) / 0.18)",
+            background: "hsla(var(--primary), 0.18)",
           },
           ".cm-selectionMatch": {
-            background: "hsl(var(--primary) / 0.12)",
+            background: "hsla(var(--primary), 0.12)",
           },
           ".cm-activeLine": {
-            background: "hsl(var(--primary) / 0.08)",
+            background: "hsla(var(--primary), 0.08)",
           },
           ".cm-activeLineGutter": {
-            background: "hsl(var(--primary) / 0.08)",
+            background: "hsla(var(--primary), 0.08)",
           },
         }),
       );

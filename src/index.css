@@ -4,59 +4,68 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --background: 0, 0%, 100%;
+    --foreground: 240, 10%, 3.9%;
+    --card: 0, 0%, 100%;
+    --card-foreground: 240, 10%, 3.9%;
+    --popover: 0, 0%, 100%;
+    --popover-foreground: 240, 10%, 3.9%;
 
-    --primary: 210 100% 56%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 210, 100%, 56%;
+    --primary-foreground: 0, 0%, 100%;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    --secondary: 240, 4.8%, 95.9%;
+    --secondary-foreground: 240, 5.9%, 10%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    --muted: 240, 4.8%, 95.9%;
+    --muted-foreground: 240, 3.8%, 46.1%;
+    --accent: 240, 4.8%, 95.9%;
+    --accent-foreground: 240, 5.9%, 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0, 84.2%, 60.2%;
+    --destructive-foreground: 0, 0%, 98%;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 210 100% 56%;
+    --border: 240, 5.9%, 90%;
+    --input: 240, 5.9%, 90%;
+    --ring: 210, 100%, 56%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 240 5% 12%;
-    --foreground: 0 0% 98%;
-    --card: 240 5% 16%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 5% 16%;
-    --popover-foreground: 0 0% 98%;
+    --background: 240, 5%, 12%;
+    --foreground: 0, 0%, 98%;
+    --card: 240, 5%, 16%;
+    --card-foreground: 0, 0%, 98%;
+    --popover: 240, 5%, 16%;
+    --popover-foreground: 0, 0%, 98%;
 
-    --primary: 210 100% 54%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 210, 100%, 54%;
+    --primary-foreground: 0, 0%, 100%;
 
-    --secondary: 240 5% 18%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 240, 5%, 18%;
+    --secondary-foreground: 0, 0%, 98%;
 
-    --muted: 240 5% 18%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 5% 18%;
-    --accent-foreground: 0 0% 98%;
+    --muted: 240, 5%, 18%;
+    --muted-foreground: 240, 5%, 64.9%;
+    --accent: 240, 5%, 18%;
+    --accent-foreground: 0, 0%, 98%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0, 62.8%, 30.6%;
+    --destructive-foreground: 0, 0%, 98%;
 
-    --border: 240 5% 24%;
-    --input: 240 5% 24%;
-    --ring: 210 100% 54%;
+    --border: 240, 5%, 24%;
+    --input: 240, 5%, 24%;
+    --ring: 210, 100%, 54%;
+  }
+
+  /* macOS 10.15 WKWebView Button Reset (Specificity 0-0-1) */
+  button, 
+  [type='button'], 
+  [type='reset'], 
+  [type='submit'] {
+    -webkit-appearance: none !important;
+    background-color: transparent;
   }
 }
 
@@ -154,6 +163,17 @@ html.dark {
 }
 
 @layer utilities {
+  /* Safari 13 Flex Gap Fallback */
+  .is-safari-13 .flex.gap-1 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.25rem; }
+  .is-safari-13 .flex.gap-1.5 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.375rem; }
+  .is-safari-13 .flex.gap-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+  .is-safari-13 .flex.gap-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+  .is-safari-13 .flex.gap-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+  .is-safari-13 .flex.flex-col.gap-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; margin-left: 0; }
+  .is-safari-13 .flex.flex-col.gap-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; margin-left: 0; }
+  .is-safari-13 .flex.flex-col.gap-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; margin-left: 0; }
+  .is-safari-13 .flex.flex-col.gap-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; margin-left: 0; }
+
   .scroll-overlay {
     scrollbar-gutter: stable both-edges;
     padding-right: 0.5rem;
@@ -179,11 +199,25 @@ html.dark {
   }
 
   .border-border-hover {
-    border-color: hsl(var(--primary) / 0.4);
+    border-color: hsla(var(--primary), 0.4);
   }
 
   .border-border-dragging {
-    border-color: hsl(var(--primary) / 0.6);
+    border-color: hsla(var(--primary), 0.6);
+  }
+
+  /* Safari 13 Compatibility */
+  .is-safari-13 .glass,
+  .is-safari-13 .glass-card,
+  .is-safari-13 .glass-header {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: white !important; /* Fallback to solid white */
+  }
+  .dark.is-safari-13 .glass,
+  .dark.is-safari-13 .glass-card,
+  .dark.is-safari-13 .glass-header {
+    background: #1c1c1e !important; /* Fallback to solid dark */
   }
 }
 

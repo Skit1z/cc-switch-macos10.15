@@ -46,6 +46,13 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
   // ESC 键关闭面板
   const onCloseRef = React.useRef(onClose);
 
+  // 检测是否是苹果的 WebKit 内核（Safari 或 macOS 上的 Tauri WKWebView）
+  // 只要不是 Chrome/Edg/Brave，且带有 AppleWebKit 和 Mac，我们就认为是需要 fallback 的目标
+  const isSafari13 = typeof navigator !== 'undefined' && 
+                     /Mac OS X/.test(navigator.userAgent) && 
+                     /AppleWebKit/.test(navigator.userAgent) && 
+                     !/Chrome/.test(navigator.userAgent);
+
   React.useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
@@ -75,6 +82,96 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
       window.removeEventListener("keydown", handleKeyDown, false);
     };
   }, [isOpen]);
+
+  const panelContent = (
+    <div
+      className="fixed flex flex-col"
+      style={{ 
+        top: 0, 
+        left: 0, 
+        right: 0, 
+        bottom: 0, 
+        zIndex: 9999,
+        backgroundColor: "white",
+        visibility: "visible",
+        opacity: 1,
+        display: "flex"
+      }}
+    >
+      {/* Drag region - match App.tsx. Linux 上 DRAG_BAR_HEIGHT=0，
+          直接跳过整个元素；macOS 保留 28px 拖拽占位。 */}
+      {DRAG_BAR_HEIGHT > 0 && (
+        <div
+          data-tauri-drag-region
+          style={
+            {
+              WebkitAppRegion: "drag",
+              height: DRAG_BAR_HEIGHT,
+              width: "100%",
+              flexShrink: 0
+            } as React.CSSProperties
+          }
+        />
+      )}
+
+      {/* Header - match App.tsx */}
+      <div
+        className="flex-shrink-0 flex items-center"
+        {...DRAG_REGION_ATTR}
+        style={
+          {
+            ...DRAG_REGION_STYLE,
+            backgroundColor: "white",
+            height: HEADER_HEIGHT,
+            borderBottom: "1px solid #e5e7eb",
+            display: "flex",
+            alignItems: "center"
+          } as React.CSSProperties
+        }
+      >
+        <div
+          className="px-6 w-full flex items-center gap-4"
+          {...DRAG_REGION_ATTR}
+          style={{ ...DRAG_REGION_STYLE, display: "flex", alignItems: "center" } as React.CSSProperties}
+        >
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={onClose}
+            className="rounded-lg select-none"
+            style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <h2 className="text-lg font-semibold text-foreground select-none" style={{ color: "#333" }}>
+            {title}
+          </h2>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 overflow-y-auto bg-white" style={{ backgroundColor: "white", display: "block" }}>
+        <div className="px-6 py-6 space-y-6 w-full">{children}</div>
+      </div>
+
+      {/* Footer */}
+      {footer && (
+        <div
+          className="flex-shrink-0 py-4 border-t border-border-default bg-white"
+          style={{ borderTop: "1px solid #e5e7eb" }}
+        >
+          <div className="px-6 flex items-center justify-end gap-3" style={{ display: "flex", justifyContent: "flex-end" }}>
+            {footer}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  if (isSafari13) {
+    return isOpen ? panelContent : null;
+  }
 
   return createPortal(
     <AnimatePresence>

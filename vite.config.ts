@@ -22,6 +22,16 @@ export default defineConfig(({ command }) => ({
     outDir: "../dist",
     emptyOutDir: true,
     target: ["es2019", "edge88", "firefox78", "chrome87", "safari13"],
+    minify: "terser",
+    terserOptions: {
+      compress: {
+        drop_console: false,
+        drop_debugger: true,
+      },
+    },
+  },
+  esbuild: {
+    target: "es2019",
   },
   server: {
     port: 3000,

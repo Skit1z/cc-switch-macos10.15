@@ -94,10 +94,15 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
         return false; // 已是最新
       }
     } catch (err) {
-      console.error("检查更新失败:", err);
+      // 忽略找不到更新插件的错误（在开发环境或部分旧系统中很常见）
+      if (String(err).includes("plugin updater not found")) {
+        // do nothing
+      } else {
+        console.error("检查更新失败:", err);
+      }
       setError(err instanceof Error ? err.message : "检查更新失败");
       setHasUpdate(false);
-      throw err; // 抛出错误让调用方处理
+      return false;
     } finally {
       setIsChecking(false);
       isCheckingRef.current = false;

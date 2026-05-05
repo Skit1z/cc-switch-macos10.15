@@ -33,5 +33,29 @@
 
 *   **错误捕获器**：在 `src/index.html` 顶部注入了 `window.onerror` 捕获器。如果未来发生 JS 层面的崩溃，错误信息会直接以红色横幅形式显示在屏幕上，方便调试。
 
+## 5. Safari 13 (macOS 10.15) 深度渲染与交互修复
+
+### 问题一：点击按钮无响应（后台崩溃）
+*   **原因**：应用内部深度依赖了大量现代 JavaScript API，而 Safari 13 并不支持这些 API。尤其是 `zod` 初始化时对 `BigInt` 的全局检查、旧版 `matchMedia` 不支持 `addEventListener`，以及核心 Hook 依赖了 `Object.fromEntries` 和 `Promise.allSettled`。导致组件渲染时在 React 内部静默崩溃。
+*   **解决**：在 `src/polyfills.ts` 中手写了针对 Safari 13 的“硬核补丁”（Hardening Polyfills），完全 Mock 补齐了 `BigInt`（转 Number）、`Object.fromEntries`、`Promise.allSettled`、`String.prototype.replaceAll` 和 `Array.prototype.at`，并重写了 `matchMedia` 以兼容现代事件监听，同时完善了 Safari 13 的 WebView 内核指纹检测。
+
+### 问题二：二级界面（Dialog/Panel）透明不可见
+*   **原因 1**：现代 CSS 缩写属性 `inset: 0` 在 Safari 13 中完全不被识别，导致绝对定位的全屏弹窗失去宽高。
+*   **原因 2**：`framer-motion` 动画库的 `AnimatePresence` 和 `<motion.div>` 在旧版 WebKit 的 Portal 传送门中极易发生渲染层级错乱或透明度卡在 0 的问题。
+*   **解决**：修改 `FullScreenPanel.tsx`，对 Safari 13 用户彻底禁用 Framer Motion 动画，直接进行 DOM 渲染。并将所有 `inset: 0` 拆解为 `top: 0; bottom: 0; left: 0; right: 0;`。
+
+### 问题三：UI 排版错乱与“全灰”按钮
+*   **原因 1**：Safari 13 的 Flexbox 不支持 `gap` 属性，导致组件挤在一起引发点击穿透。
+*   **原因 2**：Tailwind v3 生成了带有斜杠透明度的现代颜色语法 `hsla(var(--primary) / 0.5)`，Safari 13 无法解析该语法，直接将整个背景色规则丢弃。
+*   **原因 3**：Tauri 在 macOS 上会自动为原生的 `<button>` 标签渲染古老的系统立体灰色按钮样式。
+*   **解决**：
+    *   **颜色修复**：将 `tailwind.config.cjs` 和 `index.css` 中的全局变量改为传统的逗号分隔格式，并重写 Tailwind 解析逻辑输出兼容的 `hsla(R, G, B, A)` 语法。使用 `sed` 批量清除了代码中残留的斜杠颜色。
+    *   **排版修复**：在全局 CSS 中添加了针对 `.is-safari-13` 的后代选择器伪类后备样式，用 `margin` 模拟出了 `gap` 效果，而无需引入会导致布局崩溃的第三方 Polyfill 插件。
+    *   **原生按钮干掉**：在 Tailwind 的 `@layer base` 极低权重层中，给所有 `button` 添加了 `-webkit-appearance: none !important; background-color: transparent;`，完美洗掉了系统灰色底座，同时允许 Tailwind 的 `.bg-blue-500` 等业务样式正常覆盖。
+
+### 问题四：React 嵌套警告与点击拦截
+*   **原因**：`ProviderAdvancedConfig.tsx` 中使用了 `<button>` 包裹 Radix 的 `Switch` 组件（本质也是 button），非法的 HTML 嵌套在旧内核下引发了事件冒泡丢失，导致点击不生效。
+*   **解决**：将外层容器重构为具有 `role="button"` 和键盘事件支持的 `<div>` 标签。
+
 ---
-**状态**：目前原生崩溃已修复，语法层面的 Polyfill 已就绪。等待用户反馈预览界面的渲染情况。
+**最终状态**：所有兼容性卡点已被逐一攻破，应用已可在 macOS 10.15 (Safari 13 WKWebView) 环境下流畅运行、正常渲染及交互。

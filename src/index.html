@@ -2,25 +2,46 @@
 <html lang="zh-CN">
   <head>
     <script>
-      window.onerror = function(msg, url, line, col, error) {
-        var errDiv = document.createElement('div');
-        errDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:red;color:white;z-index:9999;padding:20px;font-family:monospace;white-space:pre-wrap;';
-        errDiv.innerText = 'Error: ' + msg + '\nURL: ' + url + '\nLine: ' + line + '\nCol: ' + col + '\nStack:\n' + (error ? error.stack : '');
-        if (document.body) { document.body.appendChild(errDiv); } else { document.addEventListener('DOMContentLoaded', function() { document.body.appendChild(errDiv); }); }
-      };
-      window.onunhandledrejection = function(event) {
-        var errDiv = document.createElement('div');
-        errDiv.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:orange;color:white;z-index:9999;padding:20px;font-family:monospace;white-space:pre-wrap;';
-        errDiv.innerText = 'Unhandled Rejection: ' + (event.reason && event.reason.stack ? event.reason.stack : event.reason);
-        if (document.body) { document.body.appendChild(errDiv); } else { document.addEventListener('DOMContentLoaded', function() { document.body.appendChild(errDiv); }); }
-      };
+      (function() {
+        window.onerror = function(msg, url, line, col, error) {
+          var errContainer = document.getElementById('debug-overlay');
+          if (!errContainer) {
+            errContainer = document.createElement('div');
+            errContainer.id = 'debug-overlay';
+            errContainer.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;pointer-events:none;';
+            document.documentElement.appendChild(errContainer);
+          }
+          var div = document.createElement('div');
+          div.style.cssText = 'background:red;color:white;padding:10px;font-family:monospace;font-size:12px;white-space:pre-wrap;border-bottom:1px solid rgba(255,255,255,0.2);pointer-events:auto;';
+          div.innerText = 'Critical Error: ' + msg + '\nAt: ' + url + ':' + line + ':' + col;
+          div.onclick = function() { div.remove(); };
+          errContainer.appendChild(div);
+        };
+      })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Claude Code 供应商切换器</title>
   </head>
   <body>
+    <div id="loading-indicator" style="position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#666;background:white;z-index:99999;">
+      <div style="margin-bottom:12px;font-weight:600;color:#333;font-size:18px;">CC Switch 正在初始化...</div>
+      <div id="loading-status">正在加载系统组件 (macOS 10.15 兼容模式)</div>
+    </div>
     <div id="root"></div>
+    <script>
+      setTimeout(() => {
+        var status = document.getElementById('loading-status');
+        if (status) status.innerText = '正在启动 React 渲染引擎...';
+      }, 1000);
+      setTimeout(() => {
+        var status = document.getElementById('loading-status');
+        if (status) {
+          status.style.color = 'red';
+          status.innerHTML = '启动时间过长，可能发生了脚本冲突。<br>请检查上方是否有报错信息。';
+        }
+      }, 8000);
+    </script>
     <script type="module" src="/polyfills.ts"></script>
     <script type="module" src="/main.tsx"></script>
   </body>

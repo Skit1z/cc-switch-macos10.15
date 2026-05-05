@@ -14,6 +14,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { message } from "@tauri-apps/plugin-dialog";
 import { exit } from "@tauri-apps/plugin-process";
 
+// 移除加载指示器
+const loadingIndicator = document.getElementById("loading-indicator");
+if (loadingIndicator) {
+  loadingIndicator.remove();
+}
+
 // 根据平台添加 body class，便于平台特定样式
 try {
   const ua = navigator.userAgent || "";
