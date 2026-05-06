@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+
 import {
   Loader2,
   Save,
@@ -213,10 +213,10 @@ export function SettingsPage({
             <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2">
               <TabsContent value="general" className="space-y-6 mt-0">
                 {settings ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
+                  <div
+                   
+                   
+                   
                     className="space-y-6"
                   >
                     <LanguageSettings
@@ -251,7 +251,7 @@ export function SettingsPage({
                         handleAutoSave({ preferredTerminal: terminal })
                       }
                     />
-                  </motion.div>
+                  </div>
                 ) : null}
               </TabsContent>
 
@@ -265,22 +265,22 @@ export function SettingsPage({
               </TabsContent>
 
               <TabsContent value="auth" className="space-y-6 mt-0 pb-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
+                <div
+                 
+                 
+                 
                   className="space-y-6"
                 >
                   <AuthCenterPanel />
-                </motion.div>
+                </div>
               </TabsContent>
 
               <TabsContent value="advanced" className="space-y-6 mt-0 pb-4">
                 {settings ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
+                  <div
+                   
+                   
+                   
                     className="space-y-4"
                   >
                     <Accordion
@@ -460,7 +460,7 @@ export function SettingsPage({
                         </AccordionContent>
                       </AccordionItem>
                     </Accordion>
-                  </motion.div>
+                  </div>
                 ) : null}
               </TabsContent>
 

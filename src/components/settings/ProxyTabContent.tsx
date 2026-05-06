@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Server, Activity, Zap, Globe, ShieldAlert } from "lucide-react";
-import { motion } from "framer-motion";
+
 import { useTranslation } from "react-i18next";
 import {
   Accordion,
@@ -82,10 +82,10 @@ export function ProxyTabContent({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+    <div
+     
+     
+     
       className="space-y-4"
     >
       <Accordion type="multiple" defaultValue={[]} className="w-full space-y-4">
@@ -313,6 +313,6 @@ export function ProxyTabContent({
         onConfirm={() => void handleFailoverConfirm()}
         onCancel={() => setShowFailoverConfirm(false)}
       />
-    </motion.div>
+    </div>
   );
 }

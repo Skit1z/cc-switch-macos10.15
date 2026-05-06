@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
+
 import { toast } from "sonner";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -960,7 +960,7 @@ function App() {
             <div className="px-6 flex flex-col flex-1 min-h-0 overflow-hidden">
               <div className="flex-1 overflow-y-auto overflow-x-hidden pb-12 px-1">
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <div
                     key={activeApp}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -1016,8 +1016,8 @@ function App() {
                             : undefined
                       }
                     />
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                </>
               </div>
             </div>
           );
@@ -1026,7 +1026,7 @@ function App() {
 
     return (
       <AnimatePresence mode="wait">
-        <motion.div
+        <div
           key={currentView}
           className="flex-1 min-h-0"
           initial={{ opacity: 0 }}
@@ -1035,8 +1035,8 @@ function App() {
           transition={{ duration: 0.2 }}
         >
           {content}
-        </motion.div>
-      </AnimatePresence>
+        </div>
+      </>
     );
   };
 
@@ -1369,7 +1369,7 @@ function App() {
 
                     <div className="flex items-center gap-1 p-1 bg-muted rounded-xl">
                       <AnimatePresence mode="wait">
-                        <motion.div
+                        <div
                           key={
                             activeApp === "openclaw"
                               ? "openclaw"
@@ -1522,8 +1522,8 @@ function App() {
                               </Button>
                             </>
                           )}
-                        </motion.div>
-                      </AnimatePresence>
+                        </div>
+                      </>
                     </div>
 
                     <Button

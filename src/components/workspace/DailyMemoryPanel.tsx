@@ -8,7 +8,7 @@ import React, {
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Calendar, Trash2, Plus, Search, X, FolderOpen } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FullScreenPanel } from "@/components/common/FullScreenPanel";
@@ -383,13 +383,13 @@ const DailyMemoryPanel: React.FC<DailyMemoryPanelProps> = ({
           </div>
 
           {/* Search bar */}
-          <AnimatePresence>
+          <>
             {isSearchOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.15 }}
+              <div
+               
+               
+               
+               
                 className="overflow-hidden"
               >
                 <div className="flex items-center gap-2">
@@ -420,9 +420,9 @@ const DailyMemoryPanel: React.FC<DailyMemoryPanelProps> = ({
                     {t("workspace.dailyMemory.searchCloseHint")}
                   </Button>
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
+          </>
 
           {/* Content: search results or normal file list */}
           {isActiveSearch ? (

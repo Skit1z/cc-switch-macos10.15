@@ -28,7 +28,7 @@ import {
 } from "@/lib/query/proxy";
 import type { ProxyStatus } from "@/types/proxy";
 import { useTranslation } from "react-i18next";
-import { AnimatePresence, motion } from "framer-motion";
+
 
 interface ProxyPanelProps {
   enableLocalProxy: boolean;
@@ -236,13 +236,13 @@ export function ProxyPanel({
         </div>
 
         {/* [3] App takeover switches — animated, visible only when proxy is running */}
-        <AnimatePresence>
+        <>
           {isRunning && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
+            <div
+             
+             
+             
+             
               className="overflow-hidden"
             >
               <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4 space-y-3">
@@ -283,9 +283,9 @@ export function ProxyPanel({
                   })}
                 </p>
               </div>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
+        </>
 
         {/* Running state: service info + stats */}
         {isRunning && status ? (
