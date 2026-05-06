@@ -57,6 +57,13 @@ if (!Array.prototype.at) {
   } as any;
 }
 
+// Array.prototype.flatMap polyfill (Safari < 13.1)
+if (!Array.prototype.flatMap) {
+  Array.prototype.flatMap = function(callback: any, thisArg: any) {
+    return Array.prototype.map.call(this, callback, thisArg).reduce((acc, val) => acc.concat(val), []);
+  } as any;
+}
+
 // Polyfill for crypto.randomUUID
 if (typeof crypto !== 'undefined' && !crypto.randomUUID) {
   (crypto as any).randomUUID = function() {
@@ -81,6 +88,13 @@ if (typeof window !== "undefined" && !window.requestIdleCallback) {
   };
   (window as any).cancelIdleCallback = function(id: any) {
     clearTimeout(id);
+  };
+}
+
+// Polyfill for queueMicrotask
+if (typeof window !== "undefined" && !window.queueMicrotask) {
+  window.queueMicrotask = function(callback: any) {
+    Promise.resolve().then(callback).catch(e => setTimeout(() => { throw e; }));
   };
 }
 

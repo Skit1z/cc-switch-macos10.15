@@ -251,6 +251,44 @@ const JsonEditor: React.FC<JsonEditorProps> = ({
 
   const isFullHeight = height === "100%";
 
+  // 检测是否是苹果的 WebKit 内核（Safari 或 macOS 上的 Tauri WKWebView）
+  const isSafari13 = typeof navigator !== 'undefined' && 
+                     /Mac OS X/.test(navigator.userAgent) && 
+                     /AppleWebKit/.test(navigator.userAgent) && 
+                     !/Chrome/.test(navigator.userAgent);
+
+  if (isSafari13) {
+    return (
+      <div className="flex flex-col gap-2 w-full h-full">
+        <textarea
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholderText}
+          rows={rows}
+          className="w-full flex-1 p-4 font-mono text-sm rounded-lg border border-border bg-background/50 focus:outline-none focus:ring-1 focus:ring-primary"
+          style={{ height: height || 'auto', minHeight: '120px' }}
+        />
+        {language === "json" && (
+          <button
+            type="button"
+            onClick={() => {
+              try {
+                onChange(formatJSON(value));
+                toast.success(t("common.formatSuccess"));
+              } catch (e: any) {
+                toast.error(t("common.formatError", { error: e.message }));
+              }
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 transition-colors self-start"
+          >
+            <Wand2 className="w-3.5 h-3.5" />
+            {t("common.format")}
+          </button>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       style={{ width: "100%", height: isFullHeight ? "100%" : "auto" }}

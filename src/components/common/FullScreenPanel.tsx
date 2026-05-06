@@ -91,7 +91,7 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
         left: 0, 
         right: 0, 
         bottom: 0, 
-        zIndex: 9999,
+        zIndex: 500,
         backgroundColor: "white",
         visibility: "visible",
         opacity: 1,
@@ -170,7 +170,7 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
   );
 
   if (isSafari13) {
-    return isOpen ? panelContent : null;
+    return isOpen ? createPortal(panelContent, document.body) : null;
   }
 
   return createPortal(

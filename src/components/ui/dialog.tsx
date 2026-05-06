@@ -17,10 +17,10 @@ const DialogOverlay = React.forwardRef<
   }
 >(({ className, zIndex = "base", ...props }, ref) => {
   const zIndexMap = {
-    base: "z-40",
-    nested: "z-50",
-    alert: "z-[60]",
-    top: "z-[110]",
+    base: "z-[600]",
+    nested: "z-[700]",
+    alert: "z-[800]",
+    top: "z-[1000]",
   };
 
   return (
@@ -57,10 +57,10 @@ const DialogContent = React.forwardRef<
     ref,
   ) => {
     const zIndexMap = {
-      base: "z-40",
-      nested: "z-50",
-      alert: "z-[60]",
-      top: "z-[110]",
+      base: "z-[600]",
+      nested: "z-[700]",
+      alert: "z-[800]",
+      top: "z-[1000]",
     };
 
     const variantClass = {

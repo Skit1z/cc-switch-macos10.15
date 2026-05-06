@@ -10,9 +10,6 @@ import { useSettingsQuery } from "@/lib/query";
 import { resolveManagedAccountId } from "@/lib/authBinding";
 import { extractCodexBaseUrl } from "@/utils/providerConfigUtils";
 import JsonEditor from "./JsonEditor";
-import * as prettier from "prettier/standalone";
-import * as parserBabel from "prettier/parser-babel";
-import * as pluginEstree from "prettier/plugins/estree";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -323,7 +320,14 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
   const [showAccessToken, setShowAccessToken] = useState(false);
 
   const handleEnableToggle = (checked: boolean) => {
-    if (checked && !settingsData?.usageConfirmed) {
+    // macOS 10.15 下跳过二次确认弹窗，防止 Z-Index 或 Portal 渲染导致“假死机”
+    const isSafari13 =
+      typeof navigator !== "undefined" &&
+      /Mac OS X/.test(navigator.userAgent) &&
+      /AppleWebKit/.test(navigator.userAgent) &&
+      !/Chrome/.test(navigator.userAgent);
+
+    if (checked && !settingsData?.usageConfirmed && !isSafari13) {
       setShowUsageConfirm(true);
     } else {
       setScript({ ...script, enabled: checked });
@@ -520,9 +524,15 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
 
   const handleFormat = async () => {
     try {
-      const formatted = await prettier.format(script.code, {
+      const [prettier, parserBabel, pluginEstree] = await Promise.all([
+        import("prettier/standalone"),
+        import("prettier/parser-babel"),
+        import("prettier/plugins/estree"),
+      ]);
+
+      const formatted = await (prettier.default || (prettier as any)).format(script.code, {
         parser: "babel",
-        plugins: [parserBabel as any, pluginEstree as any],
+        plugins: [(parserBabel as any).default || parserBabel, (pluginEstree as any).default || pluginEstree],
         semi: true,
         singleQuote: false,
         tabWidth: 2,
