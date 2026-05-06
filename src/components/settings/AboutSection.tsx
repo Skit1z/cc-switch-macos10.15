@@ -424,8 +424,7 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
         )}
       </div>
 
-      {!isWindows() && (
-        <div className="space-y-3">
+      <div className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-sm font-medium">
               {t("settings.localEnvCheck")}
@@ -558,13 +557,8 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
             })}
           </div>
         </div>
-      )}
 
-      {!isWindows() && (
         <div
-         
-         
-         
           className="space-y-3"
         >
           <h3 className="text-sm font-medium px-1">

@@ -170,17 +170,24 @@ pub async fn get_tool_versions(
             VALID_TOOLS.to_vec()
         };
         let mut results = Vec::new();
+        let mut futures = Vec::new();
 
         for tool in requested {
             let pref = wsl_shell_by_tool.as_ref().and_then(|m| m.get(tool));
-            let tool_wsl_shell = pref.and_then(|p| p.wsl_shell.as_deref());
-            let tool_wsl_shell_flag = pref.and_then(|p| p.wsl_shell_flag.as_deref());
+            let tool_wsl_shell = pref.and_then(|p| p.wsl_shell.as_deref()).map(|s| s.to_string());
+            let tool_wsl_shell_flag = pref.and_then(|p| p.wsl_shell_flag.as_deref()).map(|s| s.to_string());
 
-            results.push(
-                get_single_tool_version_impl(tool, tool_wsl_shell, tool_wsl_shell_flag).await,
-            );
+            futures.push(async move {
+                get_single_tool_version_impl(
+                    tool,
+                    tool_wsl_shell.as_deref(),
+                    tool_wsl_shell_flag.as_deref(),
+                )
+                .await
+            });
         }
 
+        results = futures::future::join_all(futures).await;
         Ok(results)
     }
 }
@@ -199,10 +206,7 @@ async fn get_single_tool_version_impl(
     // 判断该工具的运行环境 & WSL distro（如有）
     let (env_type, wsl_distro) = tool_env_type_and_wsl_distro(tool);
 
-    // 使用全局 HTTP 客户端（已包含代理配置）
-    let client = crate::proxy::http_client::get();
-
-    // 1. 获取本地版本
+    // 1. 获取本地版本 (CPU 密集型任务，不涉及网络)
     let (local_version, local_error) = if let Some(distro) = wsl_distro.as_deref() {
         try_get_version_wsl(tool, distro, wsl_shell, wsl_shell_flag)
     } else {
@@ -214,12 +218,32 @@ async fn get_single_tool_version_impl(
         }
     };
 
-    // 2. 获取远程最新版本
+    // 2. 获取远程最新版本 (异步 IO，添加超时防止挂起)
+    // 使用全局 HTTP 客户端（已包含代理配置）
+    let client = crate::proxy::http_client::get();
+    let timeout = std::time::Duration::from_secs(5);
+
     let latest_version = match tool {
-        "claude" => fetch_npm_latest_version(&client, "@anthropic-ai/claude-code").await,
-        "codex" => fetch_npm_latest_version(&client, "@openai/codex").await,
-        "gemini" => fetch_npm_latest_version(&client, "@google/gemini-cli").await,
-        "opencode" => fetch_github_latest_version(&client, "anomalyco/opencode").await,
+        "claude" => {
+            tokio::time::timeout(timeout, fetch_npm_latest_version(&client, "@anthropic-ai/claude-code"))
+                .await
+                .unwrap_or(None)
+        }
+        "codex" => {
+            tokio::time::timeout(timeout, fetch_npm_latest_version(&client, "@openai/codex"))
+                .await
+                .unwrap_or(None)
+        }
+        "gemini" => {
+            tokio::time::timeout(timeout, fetch_npm_latest_version(&client, "@google/gemini-cli"))
+                .await
+                .unwrap_or(None)
+        }
+        "opencode" => {
+            tokio::time::timeout(timeout, fetch_github_latest_version(&client, "anomalyco/opencode"))
+                .await
+                .unwrap_or(None)
+        }
         _ => None,
     };
 

@@ -523,33 +523,16 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
   };
 
   const handleFormat = async () => {
+    // 🔧 macOS 10.15 极致优化版：移除重型 Prettier 依赖，使用简单 JSON 格式化 fallback
     try {
-      const [prettier, parserBabel, pluginEstree] = await Promise.all([
-        import("prettier/standalone"),
-        import("prettier/parser-babel"),
-        import("prettier/plugins/estree"),
-      ]);
-
-      const formatted = await (prettier.default || (prettier as any)).format(script.code, {
-        parser: "babel",
-        plugins: [(parserBabel as any).default || parserBabel, (pluginEstree as any).default || pluginEstree],
-        semi: true,
-        singleQuote: false,
-        tabWidth: 2,
-        printWidth: 80,
-      });
-      setScript({ ...script, code: formatted.trim() });
+      const parsed = JSON.parse(script.code);
+      setScript({ ...script, code: JSON.stringify(parsed, null, 2) });
       toast.success(t("usageScript.formatSuccess"), {
         duration: 1000,
         closeButton: true,
       });
-    } catch (error: any) {
-      toast.error(
-        `${t("usageScript.formatFailed")}: ${error?.message || t("jsonEditor.invalidJson")}`,
-        {
-          duration: 3000,
-        },
-      );
+    } catch {
+      toast.error(t("jsonEditor.invalidJson"));
     }
   };
 
