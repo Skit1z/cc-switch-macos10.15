@@ -7,6 +7,21 @@ import { Activity, DollarSign, Layers, Database, Loader2 } from "lucide-react";
 import { fmtUsd, parseFiniteNumber } from "./format";
 import type { UsageRangeSelection } from "@/types/usage";
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0 },
+};
+
 interface UsageSummaryCardsProps {
   range: UsageRangeSelection;
   appType?: string;
@@ -102,21 +117,6 @@ export function UsageSummaryCards({
     ];
   }, [summary, t]);
 
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 },
-  };
-
   if (isLoading) {
     return (
       <div className="grid gap-4 md:grid-cols-4">
@@ -136,13 +136,13 @@ export function UsageSummaryCards({
 
   return (
     <div
-      variants={container}
+      variants={containerVariants}
       initial="hidden"
       animate="show"
       className="grid gap-4 md:grid-cols-4"
     >
       {stats.map((stat, i) => (
-        <div key={i} variants={item}>
+        <div key={i} variants={itemVariants}>
           <Card className="relative h-full overflow-hidden border border-border/50 bg-gradient-to-br from-card/50 to-background/50 backdrop-blur-xl hover:from-card/60 hover:to-background/60 transition-all shadow-sm">
             <CardContent className="p-5">
               <div className="flex items-start justify-between mb-2">

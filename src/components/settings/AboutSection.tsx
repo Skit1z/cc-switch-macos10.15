@@ -584,7 +584,6 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
             </pre>
           </div>
         </div>
-      )}
     </section>
   );
 }

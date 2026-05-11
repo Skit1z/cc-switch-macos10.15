@@ -4,6 +4,7 @@ import { resolveUsageRange } from "@/lib/usageRange";
 import type { LogFilters, UsageRangeSelection } from "@/types/usage";
 
 const DEFAULT_REFETCH_INTERVAL_MS = 30000;
+const SECONDARY_REFETCH_INTERVAL_MS = 60000;
 
 type UsageQueryOptions = {
   refetchInterval?: number | false;
@@ -172,7 +173,7 @@ export function useProviderStats(
       const { startDate, endDate } = resolveUsageRange(range);
       return usageApi.getProviderStats(startDate, endDate, effectiveAppType);
     },
-    refetchInterval: options?.refetchInterval ?? DEFAULT_REFETCH_INTERVAL_MS,
+    refetchInterval: options?.refetchInterval ?? SECONDARY_REFETCH_INTERVAL_MS,
     refetchIntervalInBackground: options?.refetchIntervalInBackground ?? false,
   });
 }
@@ -194,7 +195,7 @@ export function useModelStats(
       const { startDate, endDate } = resolveUsageRange(range);
       return usageApi.getModelStats(startDate, endDate, effectiveAppType);
     },
-    refetchInterval: options?.refetchInterval ?? DEFAULT_REFETCH_INTERVAL_MS,
+    refetchInterval: options?.refetchInterval ?? SECONDARY_REFETCH_INTERVAL_MS,
     refetchIntervalInBackground: options?.refetchIntervalInBackground ?? false,
   });
 }
@@ -222,7 +223,7 @@ export function useRequestLogs({
       const effectiveFilters = { ...filters, ...resolveUsageRange(range) };
       return usageApi.getRequestLogs(effectiveFilters, page, pageSize);
     },
-    refetchInterval: options?.refetchInterval ?? DEFAULT_REFETCH_INTERVAL_MS, // 每30秒自动刷新
+    refetchInterval: options?.refetchInterval ?? SECONDARY_REFETCH_INTERVAL_MS,
     refetchIntervalInBackground: options?.refetchIntervalInBackground ?? false,
   });
 }

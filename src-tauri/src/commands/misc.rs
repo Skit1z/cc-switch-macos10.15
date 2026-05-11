@@ -169,7 +169,6 @@ pub async fn get_tool_versions(
         } else {
             VALID_TOOLS.to_vec()
         };
-        let mut results = Vec::new();
         let mut futures = Vec::new();
 
         for tool in requested {
@@ -187,8 +186,7 @@ pub async fn get_tool_versions(
             });
         }
 
-        results = futures::future::join_all(futures).await;
-        Ok(results)
+        Ok(futures::future::join_all(futures).await)
     }
 }
 

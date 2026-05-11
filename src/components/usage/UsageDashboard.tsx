@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, memo } from "react";
 import { useTranslation } from "react-i18next";
 import { UsageSummaryCards } from "./UsageSummaryCards";
 import { UsageTrendChart } from "./UsageTrendChart";
 import { RequestLogTable } from "./RequestLogTable";
 import { ProviderStatsTable } from "./ProviderStatsTable";
 import { ModelStatsTable } from "./ModelStatsTable";
+import { DataSourceBar } from "./DataSourceBar";
 import type { AppTypeFilter, UsageRangeSelection } from "@/types/usage";
 
 import {
@@ -37,7 +38,7 @@ const APP_FILTER_OPTIONS: AppTypeFilter[] = [
   "gemini",
 ];
 
-export function UsageDashboard() {
+export const UsageDashboard = memo(function UsageDashboard() {
   const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const [range, setRange] = useState<UsageRangeSelection>({ preset: "today" });
@@ -133,6 +134,8 @@ export function UsageDashboard() {
         refreshIntervalMs={refreshIntervalMs}
       />
 
+      <DataSourceBar refreshIntervalMs={refreshIntervalMs} />
+
       <UsageTrendChart
         range={range}
         rangeLabel={rangeLabel}
@@ -218,4 +221,4 @@ export function UsageDashboard() {
       </Accordion>
     </div>
   );
-}
+});
