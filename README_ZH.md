@@ -15,7 +15,7 @@
 
 ## 关于此分支
 
-这是 [CC Switch](https://github.com/farion1231/cc-switch) 针对 **macOS 10.15 (Catalina)** 的优化版本。原版项目要求 macOS 12 (Monterey) 及以上，导致旧版 macOS 用户无法使用。本分支将兼容性回移，使 CC Switch 可以在 Catalina 上正常运行。
+这是 [CC Switch](https://github.com/Skit1z/cc-switch-macos10.15) 针对 **macOS 10.15 (Catalina)** 的优化版本。原版项目要求 macOS 12 (Monterey) 及以上，导致旧版 macOS 用户无法使用。本分支将兼容性回移，使 CC Switch 可以在 Catalina 上正常运行。
 
 ### 与原版的区别
 
@@ -24,7 +24,7 @@
 - **UI 死锁修复** — 解决了旧版 WebView 运行时差异导致的交互无响应问题
 - **性能调优** — 优化了环境检测逻辑，去除了不必要的平台特定开销
 
-完整功能介绍请查看[原版项目](https://github.com/farion1231/cc-switch)。
+完整功能介绍请查看[原版项目](https://github.com/Skit1z/cc-switch-macos10.15)。
 
 ## 为什么选择 CC Switch？
 
@@ -53,7 +53,7 @@
 
 - **macOS 10.15 (Catalina)** 及以上
 
-本分支专门面向 macOS 10.15 用户。如果你使用的是 macOS 12 或更新版本，建议使用[原版](https://github.com/farion1231/cc-switch)以获取最新功能和更新。
+本分支专门面向 macOS 10.15 用户。如果你使用的是 macOS 12 或更新版本，建议使用[原版](https://github.com/Skit1z/cc-switch-macos10.15)以获取最新功能和更新。
 
 ## 数据存储位置
 
@@ -66,4 +66,4 @@
 
 本项目采用 MIT 许可证。
 
-原作者版权所有 (c) 2025 Jason Young — [CC Switch](https://github.com/farion1231/cc-switch)
+原作者版权所有 (c) 2025 Jason Young — [CC Switch](https://github.com/Skit1z/cc-switch-macos10.15)

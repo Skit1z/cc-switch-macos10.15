@@ -1,14 +1,14 @@
 //! Gemini CLI 会话日志使用追踪
 //!
-//! 从 ~/.gemini/tmp/<project_hash>/chats/session-*.json 中提取精确 token 使用数据。
+//! 从 ~/.gemini/tmp/<project_hash>/chats/session-*.jsonl 中提取精确 token 使用数据。
 //!
 //! ## 数据流
 //! ```text
-//! ~/.gemini/tmp/*/chats/session-*.json → 全量解析 → 费用计算 → proxy_request_logs 表
+//! ~/.gemini/tmp/*/chats/session-*.jsonl → 逐行解析 → 费用计算 → proxy_request_logs 表
 //! ```
 //!
 //! ## 与 Claude/Codex 解析器的差异
-//! - JSON 格式（非 JSONL）：每个文件是单个 JSON 对象，包含 messages 数组
+//! - JSONL 格式：每行是一个 JSON 对象，第一行通常是 Session Header
 //! - 无需 delta 计算：tokens 字段是 per-message 独立值
 //! - 无需状态恢复：不依赖前一条消息的累计值
 //! - 天然去重：每条消息有唯一 id 字段
@@ -22,6 +22,7 @@ use crate::services::session_usage::{get_sync_state, update_sync_state, SessionS
 use crate::services::usage_stats::{should_skip_session_insert, DedupKey};
 use rust_decimal::Decimal;
 use std::fs;
+use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
@@ -34,7 +35,7 @@ struct GeminiTokens {
     thoughts: u32,
 }
 
-/// 同步 Gemini 使用数据（从 JSON 会话日志）
+/// 同步 Gemini 使用数据（从 JSONL 会话日志）
 pub fn sync_gemini_usage(db: &Database) -> Result<SessionSyncResult, AppError> {
     let gemini_dir = get_gemini_dir();
 
@@ -77,7 +78,7 @@ pub fn sync_gemini_usage(db: &Database) -> Result<SessionSyncResult, AppError> {
     Ok(result)
 }
 
-/// 收集所有 Gemini 会话 JSON 文件
+/// 收集所有 Gemini 会话 JSONL 文件
 fn collect_gemini_session_files(gemini_dir: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
 
@@ -86,7 +87,7 @@ fn collect_gemini_session_files(gemini_dir: &Path) -> Vec<PathBuf> {
         return files;
     }
 
-    // 遍历 tmp/<project_hash>/chats/session-*.json
+    // 遍历 tmp/<project_hash>/chats/session-*.jsonl
     let project_dirs = match fs::read_dir(&tmp_dir) {
         Ok(entries) => entries,
         Err(_) => return files,
@@ -108,7 +109,7 @@ fn collect_gemini_session_files(gemini_dir: &Path) -> Vec<PathBuf> {
             let is_session = path
                 .file_name()
                 .and_then(|n| n.to_str())
-                .map(|n| n.starts_with("session-") && n.ends_with(".json"))
+                .map(|n| n.starts_with("session-") && (n.ends_with(".jsonl") || n.ends_with(".json")))
                 .unwrap_or(false);
             if is_session {
                 files.push(path);
@@ -119,7 +120,7 @@ fn collect_gemini_session_files(gemini_dir: &Path) -> Vec<PathBuf> {
     files
 }
 
-/// 同步单个 Gemini 会话 JSON 文件，返回 (imported, skipped)
+/// 同步单个 Gemini 会话 JSONL 文件，返回 (imported, skipped)
 fn sync_single_gemini_file(db: &Database, file_path: &Path) -> Result<(u32, u32), AppError> {
     let file_path_str = file_path.to_string_lossy().to_string();
 
@@ -141,36 +142,44 @@ fn sync_single_gemini_file(db: &Database, file_path: &Path) -> Result<(u32, u32)
         return Ok((0, 0));
     }
 
-    // 读取并解析整个 JSON 文件
-    let content = fs::read_to_string(file_path)
-        .map_err(|e| AppError::Config(format!("无法读取文件: {e}")))?;
-    let value: serde_json::Value = serde_json::from_str(&content)
-        .map_err(|e| AppError::Config(format!("JSON 解析失败: {e}")))?;
+    let file = fs::File::open(file_path).map_err(|e| AppError::io(file_path, e))?;
+    let reader = BufReader::new(file);
 
-    // 提取顶层 sessionId
-    let session_id = value
-        .get("sessionId")
-        .and_then(|v| v.as_str())
-        .map(|s| s.to_string());
-
-    // 遍历 messages 数组
-    let messages = match value.get("messages").and_then(|v| v.as_array()) {
-        Some(msgs) => msgs,
-        None => return Ok((0, 0)),
-    };
-
+    let mut session_id: Option<String> = None;
     let mut imported: u32 = 0;
     let mut skipped: u32 = 0;
     let mut gemini_msg_count: i64 = 0;
 
-    for msg in messages {
-        // 只处理 type == "gemini" 的消息
-        if msg.get("type").and_then(|t| t.as_str()) != Some("gemini") {
+    for line_result in reader.lines() {
+        let line = match line_result {
+            Ok(l) => l,
+            Err(_) => continue,
+        };
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+
+        let value: serde_json::Value = match serde_json::from_str(line) {
+            Ok(v) => v,
+            Err(_) => continue,
+        };
+
+        // 1. 提取 sessionId (通常在第一行 header 对象中)
+        if session_id.is_none() {
+            if let Some(sid) = value.get("sessionId").and_then(|v| v.as_str()) {
+                session_id = Some(sid.to_string());
+                continue;
+            }
+        }
+
+        // 2. 只处理 type == "gemini" 的消息
+        if value.get("type").and_then(|t| t.as_str()) != Some("gemini") {
             continue;
         }
 
         // 提取 tokens 对象
-        let tokens_obj = match msg.get("tokens") {
+        let tokens_obj = match value.get("tokens") {
             Some(t) if t.is_object() => t,
             _ => continue,
         };
@@ -183,12 +192,12 @@ fn sync_single_gemini_file(db: &Database, file_path: &Path) -> Result<(u32, u32)
         gemini_msg_count += 1;
 
         // 提取消息 ID 和模型
-        let message_id = msg.get("id").and_then(|v| v.as_str()).unwrap_or("unknown");
-        let model = msg
+        let message_id = value.get("id").and_then(|v| v.as_str()).unwrap_or("unknown");
+        let model = value
             .get("model")
             .and_then(|v| v.as_str())
             .unwrap_or("unknown");
-        let timestamp = msg.get("timestamp").and_then(|v| v.as_str());
+        let timestamp = value.get("timestamp").and_then(|v| v.as_str());
 
         // 生成唯一 request_id
         let session_id_str = session_id.as_deref().unwrap_or("unknown");

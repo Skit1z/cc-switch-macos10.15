@@ -15,7 +15,7 @@
 
 ## このフォークについて
 
-これは [CC Switch](https://github.com/farion1231/cc-switch) の **macOS 10.15 (Catalina)** 向け最適化版です。オリジナルプロジェクトは macOS 12 (Monterey) 以降を要件としており、古い macOS バージョンのユーザーは利用できませんでした。このフォークは互換性をバックポートし、Catalina でスムーズに動作するようにしています。
+これは [CC Switch](https://github.com/Skit1z/cc-switch-macos10.15) の **macOS 10.15 (Catalina)** 向け最適化版です。オリジナルプロジェクトは macOS 12 (Monterey) 以降を要件としており、古い macOS バージョンのユーザーは利用できませんでした。このフォークは互換性をバックポートし、Catalina でスムーズに動作するようにしています。
 
 ### オリジナルとの違い
 
@@ -24,7 +24,7 @@
 - **UI デッドロック修正** — 古い WebView ランタイムの違いによるインタラクティビティ問題を解決
 - **パフォーマンスチューニング** — 環境チェックの最適化と不要なプラットフォーム固有オーバーヘッドの削減
 
-完全な機能一覧は[オリジナルプロジェクト](https://github.com/farion1231/cc-switch)をご覧ください。
+完全な機能一覧は[オリジナルプロジェクト](https://github.com/Skit1z/cc-switch-macos10.15)をご覧ください。
 
 ## CC Switch を選ぶ理由
 
@@ -53,7 +53,7 @@
 
 - **macOS 10.15 (Catalina)** 以上
 
-このフォークは macOS 10.15 ユーザー向けです。macOS 12 以降をお使いの場合は、最新機能とアップデートのために[オリジナル版](https://github.com/farion1231/cc-switch)の使用を推奨します。
+このフォークは macOS 10.15 ユーザー向けです。macOS 12 以降をお使いの場合は、最新機能とアップデートのために[オリジナル版](https://github.com/Skit1z/cc-switch-macos10.15)の使用を推奨します。
 
 ## データ保存場所
 
@@ -66,4 +66,4 @@
 
 このプロジェクトは MIT ライセンスの下で公開されています。
 
-オリジナル著作権 (c) 2025 Jason Young — [CC Switch](https://github.com/farion1231/cc-switch)
+オリジナル著作権 (c) 2025 Jason Young — [CC Switch](https://github.com/Skit1z/cc-switch-macos10.15)

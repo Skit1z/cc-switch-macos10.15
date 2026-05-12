@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "CC Switch",
-  "version": "3.14.1",
+  "version": "3.14.2",
   "identifier": "com.ccswitch.desktop",
   "build": {
     "frontendDist": "../dist",
@@ -61,7 +61,7 @@
     },
     "updater": {
       "endpoints": [
-        "https://github.com/farion1231/cc-switch/releases/latest/download/latest.json"
+        "https://github.com/Skit1z/cc-switch-macos10.15/releases/latest/download/latest.json"
       ]
     }
   }

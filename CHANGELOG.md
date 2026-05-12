@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **OpenAI Responses API usage parsing robustness**: Hardened `build_anthropic_usage_from_responses()` and the Responses → Anthropic SSE translator so a missing or malformed upstream `usage` no longer produces `"usage": null` in `message_delta`. This unblocks strict Anthropic clients (notably the VSCode Claude Code extension) that crashed with "Cannot read properties of null (reading 'output_tokens')" against providers such as Codex OAuth and DashScope's `compatible-mode/v1/responses` endpoint. Added OpenAI field-name fallbacks (`prompt_tokens` / `completion_tokens`), null/empty/partial object handling, and preserved cache token fields even when input/output tokens are missing (#2422).
 
+## [3.14.2] - 2026-05-12
+
+### Changed
+- **macOS 10.15 Optimization**: Refactored various UI components to improve compatibility with Safari 13 and legacy macOS systems.
+- **Repository Migration**: Updated all internal links and documentation to point to the new macOS 10.15 optimized fork repository (`Skit1z/cc-switch-macos10.15`).
+- **Gemini Usage Tracking**: Fixed a bug where Gemini CLI usage was not correctly tracked due to JSONL log format mismatch.
+- **GitHub Workflows**: Adapted CI/CD pipelines to match the current project environment (Node 22, pnpm 9, Rust 1.88).
+
 ## [3.14.1] - 2026-04-23
 
 Development since v3.14.0 focuses on Codex OAuth stability, tray usage visibility, Skills import/install reliability, Gemini session restore paths, and simplifying Hermes configuration health handling.

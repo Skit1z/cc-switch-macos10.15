@@ -1173,7 +1173,7 @@ function App() {
               <div className="flex items-center gap-2">
                 <div className="relative inline-flex items-center">
                   <a
-                    href="https://github.com/farion1231/cc-switch"
+                    href="https://github.com/Skit1z/cc-switch-macos10.15"
                     target="_blank"
                     rel="noreferrer"
                     className={cn(

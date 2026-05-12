@@ -15,7 +15,7 @@ English | [中文](README_ZH.md) | [日本語](README_JA.md)
 
 ## About This Fork
 
-This is a specially optimized version of [CC Switch](https://github.com/farion1231/cc-switch) for **macOS 10.15 (Catalina)**. The upstream project requires macOS 12 (Monterey) and above, which leaves users on older macOS versions unable to use it. This fork backports compatibility so CC Switch runs smoothly on Catalina.
+This is a specially optimized version of [CC Switch](https://github.com/Skit1z/cc-switch-macos10.15) for **macOS 10.15 (Catalina)**. The upstream project requires macOS 12 (Monterey) and above, which leaves users on older macOS versions unable to use it. This fork backports compatibility so CC Switch runs smoothly on Catalina.
 
 ### What's Different
 
@@ -24,7 +24,7 @@ This is a specially optimized version of [CC Switch](https://github.com/farion12
 - **UI deadlock fixes** — Resolved interactivity issues caused by differences in the older WebView runtime
 - **Performance tuning** — Optimized environment checks and removed unnecessary platform-specific overhead
 
-For the full feature set of CC Switch, see the [upstream project](https://github.com/farion1231/cc-switch).
+For the full feature set of CC Switch, see the [upstream project](https://github.com/Skit1z/cc-switch-macos10.15).
 
 ## Why CC Switch?
 
@@ -53,7 +53,7 @@ Modern AI-powered coding relies on CLI tools like Claude Code, Codex, Gemini CLI
 
 - **macOS 10.15 (Catalina)** and above
 
-This fork specifically targets macOS 10.15 users. If you're on macOS 12 or newer, consider using the [upstream version](https://github.com/farion1231/cc-switch) for the latest features and updates.
+This fork specifically targets macOS 10.15 users. If you're on macOS 12 or newer, consider using the [upstream version](https://github.com/Skit1z/cc-switch-macos10.15) for the latest features and updates.
 
 ## Data Storage
 
@@ -66,4 +66,4 @@ This fork specifically targets macOS 10.15 users. If you're on macOS 12 or newer
 
 This project is licensed under the MIT License.
 
-Original work Copyright (c) 2025 Jason Young — [CC Switch](https://github.com/farion1231/cc-switch)
+Original work Copyright (c) 2025 Jason Young — [CC Switch](https://github.com/Skit1z/cc-switch-macos10.15)
