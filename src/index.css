@@ -60,24 +60,28 @@
   }
 
   /* macOS 10.15 WKWebView Global Reset */
-  button, 
-  [type='button'], 
-  [type='reset'], 
-  [type='submit'] {
+  button,
+  [type="button"],
+  [type="reset"],
+  [type="submit"] {
     -webkit-appearance: none !important;
     background-color: transparent;
   }
 }
 
 /* Glass effects disabled globally for performance on macOS 10.15 */
-.glass, .glass-card, .glass-header {
+.glass,
+.glass-card,
+.glass-header {
   background: white !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.dark .glass, .dark .glass-card, .dark .glass-header {
+.dark .glass,
+.dark .glass-card,
+.dark .glass-header {
   background: #1c1c1e !important;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -134,15 +138,37 @@ html.dark {
 
 @layer utilities {
   /* Flex Gap Fallback (Always active for macOS 10.15) */
-  .flex.gap-1 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.25rem; }
-  .flex.gap-1.5 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.375rem; }
-  .flex.gap-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
-  .flex.gap-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
-  .flex.gap-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
-  .flex.flex-col.gap-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; margin-left: 0; }
-  .flex.flex-col.gap-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; margin-left: 0; }
-  .flex.flex-col.gap-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; margin-left: 0; }
-  .flex.flex-col.gap-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; margin-left: 0; }
+  .flex.gap-1 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.25rem;
+  }
+  .flex.gap-1.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.375rem;
+  }
+  .flex.gap-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.5rem;
+  }
+  .flex.gap-3 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0.75rem;
+  }
+  .flex.gap-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 1rem;
+  }
+  .flex.flex-col.gap-1 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem;
+    margin-left: 0;
+  }
+  .flex.flex-col.gap-2 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem;
+    margin-left: 0;
+  }
+  .flex.flex-col.gap-3 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem;
+    margin-left: 0;
+  }
+  .flex.flex-col.gap-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem;
+    margin-left: 0;
+  }
 
   .scroll-overlay {
     scrollbar-gutter: stable both-edges;

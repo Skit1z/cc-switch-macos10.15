@@ -71,12 +71,7 @@ export const UsageDashboard = memo(function UsageDashboard() {
   }, [locale, range, resolvedRange.endDate, resolvedRange.startDate, t]);
 
   return (
-    <div
-     
-     
-     
-      className="space-y-8 pb-8"
-    >
+    <div className="space-y-8 pb-8">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
@@ -162,11 +157,7 @@ export const UsageDashboard = memo(function UsageDashboard() {
             </TabsList>
           </div>
 
-          <div
-           
-           
-           
-          >
+          <div>
             <TabsContent value="logs" className="mt-0">
               <RequestLogTable
                 range={range}

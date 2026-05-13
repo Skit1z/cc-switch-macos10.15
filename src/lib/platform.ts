@@ -8,6 +8,10 @@ export const isLinux = (): boolean => false;
 // macOS always enables drag regions.
 export const DRAG_REGION_ENABLED = true;
 
-export const DRAG_REGION_ATTR: Record<string, unknown> = { "data-tauri-drag-region": true };
+export const DRAG_REGION_ATTR: Record<string, unknown> = {
+  "data-tauri-drag-region": true,
+};
 
-export const DRAG_REGION_STYLE: Record<string, unknown> = { WebkitAppRegion: "drag" };
+export const DRAG_REGION_STYLE: Record<string, unknown> = {
+  WebkitAppRegion: "drag",
+};

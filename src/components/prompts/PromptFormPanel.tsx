@@ -37,7 +37,6 @@ const PromptFormPanel: React.FC<PromptFormPanelProps> = ({
   const [description, setDescription] = useState("");
   const [content, setContent] = useState("");
   const [saving, setSaving] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     setIsDarkMode(document.documentElement.classList.contains("dark"));
@@ -144,8 +143,6 @@ const PromptFormPanel: React.FC<PromptFormPanelProps> = ({
             value={content}
             onChange={setContent}
             placeholder={t("prompts.contentPlaceholder", { filename })}
-            darkMode={isDarkMode}
-            minHeight="167px"
           />
         </div>
       </div>

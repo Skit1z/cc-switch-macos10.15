@@ -42,7 +42,6 @@ const PromptFormModal: React.FC<PromptFormModalProps> = ({
   const [description, setDescription] = useState("");
   const [content, setContent] = useState("");
   const [saving, setSaving] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     // 检测初始暗色模式状态
@@ -136,8 +135,6 @@ const PromptFormModal: React.FC<PromptFormModalProps> = ({
               value={content}
               onChange={setContent}
               placeholder={t("prompts.contentPlaceholder", { filename })}
-              darkMode={isDarkMode}
-              minHeight="300px"
             />
           </div>
         </div>

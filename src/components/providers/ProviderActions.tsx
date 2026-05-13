@@ -262,8 +262,8 @@ export function ProviderActions({
         <Button
           size="icon"
           variant="ghost"
-          onClick={(e) => {
-            console.error('[DEBUG] Edit button clicked');
+          onClick={() => {
+            console.error("[DEBUG] Edit button clicked");
             if (!isReadOnly) onEdit();
           }}
           disabled={isReadOnly}

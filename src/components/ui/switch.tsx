@@ -6,10 +6,11 @@ const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitives.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>
 >(({ className, ...props }, ref) => {
-  const isSafari13 = typeof navigator !== 'undefined' && 
-                     /Mac OS X/.test(navigator.userAgent) && 
-                     /AppleWebKit/.test(navigator.userAgent) && 
-                     !/Chrome/.test(navigator.userAgent);
+  const isSafari13 =
+    typeof navigator !== "undefined" &&
+    /Mac OS X/.test(navigator.userAgent) &&
+    /AppleWebKit/.test(navigator.userAgent) &&
+    !/Chrome/.test(navigator.userAgent);
 
   if (isSafari13) {
     return (

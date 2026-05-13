@@ -49,10 +49,7 @@ import { useLastValidValue } from "@/hooks/useLastValidValue";
 import { extractErrorMessage } from "@/utils/errorUtils";
 import { isTextEditableTarget } from "@/utils/domUtils";
 import { cn } from "@/lib/utils";
-import {
-  DRAG_REGION_ATTR,
-  DRAG_REGION_STYLE,
-} from "@/lib/platform";
+import { DRAG_REGION_ATTR, DRAG_REGION_STYLE } from "@/lib/platform";
 import { AppSwitcher } from "@/components/AppSwitcher";
 import { ProviderList } from "@/components/providers/ProviderList";
 import { AddProviderDialog } from "@/components/providers/AddProviderDialog";
@@ -956,10 +953,7 @@ function App() {
             <div className="px-6 flex flex-col flex-1 min-h-0 overflow-hidden">
               <div className="flex-1 overflow-y-auto overflow-x-hidden pb-12 px-1">
                 <>
-                  <div
-                    key={activeApp}
-                    className="space-y-4"
-                  >
+                  <div key={activeApp} className="space-y-4">
                     <ProviderList
                       providers={providers}
                       currentProviderId={currentProviderId}
@@ -1018,14 +1012,7 @@ function App() {
 
     return (
       <>
-        <div
-          key={currentView}
-          className="flex-1 min-h-0"
-          
-          
-          
-          
-        >
+        <div key={currentView} className="flex-1 min-h-0">
           {content}
         </div>
       </>
@@ -1370,10 +1357,6 @@ function App() {
                                 : "default"
                           }
                           className="flex items-center gap-1"
-                          
-                          
-                          
-                          
                         >
                           {activeApp === "hermes" ? (
                             <>

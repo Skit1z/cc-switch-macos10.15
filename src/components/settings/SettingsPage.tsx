@@ -213,12 +213,7 @@ export function SettingsPage({
             <div className="flex-1 overflow-y-auto overflow-x-hidden pr-2">
               <TabsContent value="general" className="space-y-6 mt-0">
                 {settings ? (
-                  <div
-                   
-                   
-                   
-                    className="space-y-6"
-                  >
+                  <div className="space-y-6">
                     <LanguageSettings
                       value={settings.language}
                       onChange={(lang) => handleAutoSave({ language: lang })}
@@ -265,24 +260,14 @@ export function SettingsPage({
               </TabsContent>
 
               <TabsContent value="auth" className="space-y-6 mt-0 pb-4">
-                <div
-                 
-                 
-                 
-                  className="space-y-6"
-                >
+                <div className="space-y-6">
                   <AuthCenterPanel />
                 </div>
               </TabsContent>
 
               <TabsContent value="advanced" className="space-y-6 mt-0 pb-4">
                 {settings ? (
-                  <div
-                   
-                   
-                   
-                    className="space-y-4"
-                  >
+                  <div className="space-y-4">
                     <Accordion
                       type="multiple"
                       defaultValue={[]}

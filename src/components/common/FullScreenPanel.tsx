@@ -2,10 +2,7 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DRAG_REGION_ATTR,
-  DRAG_REGION_STYLE,
-} from "@/lib/platform";
+import { DRAG_REGION_ATTR, DRAG_REGION_STYLE } from "@/lib/platform";
 import { isTextEditableTarget } from "@/utils/domUtils";
 
 interface FullScreenPanelProps {
@@ -69,16 +66,16 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
   const panelContent = (
     <div
       className="fixed flex flex-col"
-      style={{ 
-        top: 0, 
-        left: 0, 
-        right: 0, 
-        bottom: 0, 
+      style={{
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
         zIndex: 500,
         backgroundColor: "white",
         visibility: "visible",
         opacity: 1,
-        display: "flex"
+        display: "flex",
       }}
     >
       {/* Drag region */}
@@ -89,7 +86,7 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
             WebkitAppRegion: "drag",
             height: DRAG_BAR_HEIGHT,
             width: "100%",
-            flexShrink: 0
+            flexShrink: 0,
           } as React.CSSProperties
         }
       />
@@ -105,14 +102,20 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
             height: HEADER_HEIGHT,
             borderBottom: "1px solid #e5e7eb",
             display: "flex",
-            alignItems: "center"
+            alignItems: "center",
           } as React.CSSProperties
         }
       >
         <div
           className="px-6 w-full flex items-center gap-4"
           {...DRAG_REGION_ATTR}
-          style={{ ...DRAG_REGION_STYLE, display: "flex", alignItems: "center" } as React.CSSProperties}
+          style={
+            {
+              ...DRAG_REGION_STYLE,
+              display: "flex",
+              alignItems: "center",
+            } as React.CSSProperties
+          }
         >
           <Button
             type="button"
@@ -124,14 +127,20 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
-          <h2 className="text-lg font-semibold text-foreground select-none" style={{ color: "#333" }}>
+          <h2
+            className="text-lg font-semibold text-foreground select-none"
+            style={{ color: "#333" }}
+          >
             {title}
           </h2>
         </div>
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto bg-white" style={{ backgroundColor: "white", display: "block" }}>
+      <div
+        className="flex-1 overflow-y-auto bg-white"
+        style={{ backgroundColor: "white", display: "block" }}
+      >
         <div className="px-6 py-6 space-y-6 w-full">{children}</div>
       </div>
 
@@ -141,7 +150,10 @@ export const FullScreenPanel: React.FC<FullScreenPanelProps> = ({
           className="flex-shrink-0 py-4 border-t border-border-default bg-white"
           style={{ borderTop: "1px solid #e5e7eb" }}
         >
-          <div className="px-6 flex items-center justify-end gap-3" style={{ display: "flex", justifyContent: "flex-end" }}>
+          <div
+            className="px-6 flex items-center justify-end gap-3"
+            style={{ display: "flex", justifyContent: "flex-end" }}
+          >
             {footer}
           </div>
         </div>

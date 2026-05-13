@@ -29,7 +29,6 @@ const MemoryTabPane: React.FC<MemoryTabPaneProps> = ({
   enabled,
 }) => {
   const { t } = useTranslation();
-  const darkMode = useDarkMode();
   const { data, isLoading } = useHermesMemory(kind, true);
   const saveMutation = useSaveHermesMemory();
   const toggleMutation = useToggleHermesMemoryEnabled();
@@ -95,8 +94,6 @@ const MemoryTabPane: React.FC<MemoryTabPaneProps> = ({
         <MarkdownEditor
           value={content}
           onChange={setContent}
-          darkMode={darkMode}
-          minHeight="calc(100vh - 320px)"
         />
       )}
 

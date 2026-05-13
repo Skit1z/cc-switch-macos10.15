@@ -31,13 +31,7 @@ export function WindowSettings({ settings, onChange }: WindowSettingsProps) {
 
         <>
           {settings.launchOnStartup && (
-            <div
-              key="silent-startup"
-             
-             
-             
-             
-            >
+            <div key="silent-startup">
               <ToggleRow
                 icon={<EyeOff className="h-4 w-4 text-green-500" />}
                 title={t("settings.silentStartup")}

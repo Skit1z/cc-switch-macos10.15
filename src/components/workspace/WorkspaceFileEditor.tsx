@@ -21,7 +21,6 @@ const WorkspaceFileEditor: React.FC<WorkspaceFileEditorProps> = ({
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     setIsDarkMode(document.documentElement.classList.contains("dark"));
@@ -83,9 +82,7 @@ const WorkspaceFileEditor: React.FC<WorkspaceFileEditorProps> = ({
         <MarkdownEditor
           value={content}
           onChange={setContent}
-          darkMode={isDarkMode}
           placeholder={`# ${filename}\n\n...`}
-          minHeight="calc(100vh - 240px)"
         />
       )}
     </FullScreenPanel>

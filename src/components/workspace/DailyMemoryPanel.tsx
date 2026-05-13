@@ -69,7 +69,6 @@ const DailyMemoryPanel: React.FC<DailyMemoryPanelProps> = ({
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Dark mode
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     setIsDarkMode(document.documentElement.classList.contains("dark"));
@@ -321,9 +320,7 @@ const DailyMemoryPanel: React.FC<DailyMemoryPanelProps> = ({
             <MarkdownEditor
               value={content}
               onChange={setContent}
-              darkMode={isDarkMode}
               placeholder={`# ${editingFile}\n\n...`}
-              minHeight="calc(100vh - 240px)"
             />
           )}
         </FullScreenPanel>
@@ -385,13 +382,7 @@ const DailyMemoryPanel: React.FC<DailyMemoryPanelProps> = ({
           {/* Search bar */}
           <>
             {isSearchOpen && (
-              <div
-               
-               
-               
-               
-                className="overflow-hidden"
-              >
+              <div className="overflow-hidden">
                 <div className="flex items-center gap-2">
                   <div className="relative flex-1">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />

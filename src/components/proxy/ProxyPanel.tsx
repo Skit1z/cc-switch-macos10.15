@@ -29,7 +29,6 @@ import {
 import type { ProxyStatus } from "@/types/proxy";
 import { useTranslation } from "react-i18next";
 
-
 interface ProxyPanelProps {
   enableLocalProxy: boolean;
   onEnableLocalProxyChange: (checked: boolean) => void;
@@ -238,13 +237,7 @@ export function ProxyPanel({
         {/* [3] App takeover switches — animated, visible only when proxy is running */}
         <>
           {isRunning && (
-            <div
-             
-             
-             
-             
-              className="overflow-hidden"
-            >
+            <div className="overflow-hidden">
               <div className="rounded-xl border-2 border-primary/20 bg-primary/5 p-4 space-y-3">
                 <p className="text-xs font-medium text-primary">
                   {t("proxyConfig.appTakeover", {

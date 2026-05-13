@@ -59,7 +59,7 @@ const JsonEditor: React.FC<JsonEditorProps> = ({
         placeholder={placeholderText}
         rows={rows}
         className="w-full p-4 font-mono text-sm rounded-lg border border-border bg-background/50 focus:outline-none focus:ring-1 focus:ring-primary scroll-overlay"
-        style={{ height: height || 'auto', minHeight: '120px' }}
+        style={{ height: height || "auto", minHeight: "120px" }}
       />
       {language === "json" && (
         <button

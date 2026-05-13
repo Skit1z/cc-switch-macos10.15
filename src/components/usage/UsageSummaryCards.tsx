@@ -7,21 +7,6 @@ import { Activity, DollarSign, Layers, Database, Loader2 } from "lucide-react";
 import { fmtUsd, parseFiniteNumber } from "./format";
 import type { UsageRangeSelection } from "@/types/usage";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
 interface UsageSummaryCardsProps {
   range: UsageRangeSelection;
   appType?: string;
@@ -135,38 +120,34 @@ export function UsageSummaryCards({
   }
 
   return (
-    <div
-      variants={containerVariants}
-      initial="hidden"
-      animate="show"
-      className="grid gap-4 md:grid-cols-4"
-    >
+    <div className="grid gap-4 md:grid-cols-4">
       {stats.map((stat, i) => (
-        <div key={i} variants={itemVariants}>
-          <Card className="relative h-full overflow-hidden border border-border/50 bg-gradient-to-br from-card/50 to-background/50 backdrop-blur-xl hover:from-card/60 hover:to-background/60 transition-all shadow-sm">
-            <CardContent className="p-5">
-              <div className="flex items-start justify-between mb-2">
-                <p className="text-sm font-medium text-muted-foreground">
-                  {stat.title}
-                </p>
-                <div className={`p-2 rounded-lg ${stat.bg}`}>
-                  <stat.icon className={`h-4 w-4 ${stat.color}`} />
-                </div>
+        <Card
+          key={i}
+          className="relative h-full overflow-hidden border border-border/50 bg-gradient-to-br from-card/50 to-background/50 backdrop-blur-xl hover:from-card/60 hover:to-background/60 transition-all shadow-sm"
+        >
+          <CardContent className="p-5">
+            <div className="flex items-start justify-between mb-2">
+              <p className="text-sm font-medium text-muted-foreground">
+                {stat.title}
+              </p>
+              <div className={`p-2 rounded-lg ${stat.bg}`}>
+                <stat.icon className={`h-4 w-4 ${stat.color}`} />
               </div>
+            </div>
 
-              <div className="space-y-1">
-                <h3 className="text-2xl font-bold truncate" title={stat.value}>
-                  {stat.value}
-                </h3>
-              </div>
+            <div className="space-y-1">
+              <h3 className="text-2xl font-bold truncate" title={stat.value}>
+                {stat.value}
+              </h3>
+            </div>
 
-              {stat.subValue || (
-                /* Placeholder to properly align cards if no subvalue (first 2 cards) - effectively adding empty space or using flex-1 equivalent */
-                <div className="mt-3 pt-3 border-t border-transparent h-[52px]"></div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+            {stat.subValue || (
+              /* Placeholder to properly align cards if no subvalue (first 2 cards) - effectively adding empty space or using flex-1 equivalent */
+              <div className="mt-3 pt-3 border-t border-transparent h-[52px]"></div>
+            )}
+          </CardContent>
+        </Card>
       ))}
     </div>
   );

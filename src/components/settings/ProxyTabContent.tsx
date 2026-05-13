@@ -82,12 +82,7 @@ export function ProxyTabContent({
   };
 
   return (
-    <div
-     
-     
-     
-      className="space-y-4"
-    >
+    <div className="space-y-4">
       <Accordion type="multiple" defaultValue={[]} className="w-full space-y-4">
         {/* Local Proxy */}
         <AccordionItem
